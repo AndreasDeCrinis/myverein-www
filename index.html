@@ -6,19 +6,29 @@
     <title>myVerein – Dein Verein an einem Ort</title>
     <meta
       name="description"
-      content="myVerein ist die Vereins-App für Noten, Setlists, Termine, Mitglieder, Inventar und Finanzen – mit Rollen für Vorstand, Kassier, Notenarchiv und Mitglieder."
+      content="myVerein ist die Vereins-App für Termine, Mitglieder, Inventar und Finanzen – für Feuerwehr, Chor, Theater, Sport- und Musikverein. Mit Rollen für Vorstand, Kassier und Mitglieder."
     />
     <meta property="og:title" content="myVerein – Dein Verein an einem Ort" />
     <meta
       property="og:description"
-      content="Noten, Termine, Mitglieder, Inventar und Finanzen in einer App – am Computer und am Handy."
+      content="Termine, Mitglieder, Inventar und Finanzen in einer App – für jeden Verein, am Computer und am Handy."
     />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://www.my-verein.at/" />
-    <meta name="theme-color" content="#1f2328" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0d1117" media="(prefers-color-scheme: dark)" />
     <link rel="icon" href="favicon.svg" type="image/svg+xml" />
     <link rel="canonical" href="https://www.my-verein.at/" />
     <link rel="stylesheet" href="styles.css" />
+    <script>
+      // A chosen theme overrides the system setting; without one the system decides.
+      try {
+        var theme = localStorage.getItem('theme');
+        if (theme === 'light' || theme === 'dark')
+          document.documentElement.dataset.theme = theme;
+      } catch (error) {}
+    </script>
   </head>
   <body>
     <a class="skip" href="#main">Zum Inhalt springen</a>
@@ -34,15 +44,14 @@
       <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3 5 6v5c0 4.5 3 8 7 10 4-2 7-5.5 7-10V6Z" /><path d="m9 12 2 2 4-4" /></symbol>
       <symbol id="i-wallet" viewBox="0 0 24 24"><path d="M4 7.5A2.5 2.5 0 0 1 6.5 5H18v3" /><rect x="4" y="8" width="16" height="11" rx="2" /><path d="M16 13.5h.01" /></symbol>
       <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="2" /><path d="M4 10h16M9 3v4M15 3v4" /></symbol>
-      <symbol id="i-share" viewBox="0 0 24 24"><path d="M12 15V4M8 7.5 12 4l4 3.5" /><path d="M8 11H6.5A1.5 1.5 0 0 0 5 12.5v6A1.5 1.5 0 0 0 6.5 20h11a1.5 1.5 0 0 0 1.5-1.5v-6a1.5 1.5 0 0 0-1.5-1.5H16" /></symbol>
-      <symbol id="i-printer" viewBox="0 0 24 24"><path d="M7 9V4h10v5" /><rect x="4" y="9" width="16" height="7" rx="1.5" /><path d="M7 14h10v6H7Z" /></symbol>
       <symbol id="i-receipt" viewBox="0 0 24 24"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2Z" /><path d="M9 7h6M9 11h6M9 15h3" /></symbol>
       <symbol id="i-bulb" viewBox="0 0 24 24"><path d="M9.5 17.5h5M10.5 20.5h3" /><path d="M12 3.5a5.5 5.5 0 0 0-3.2 10c.7.5 1.2 1.3 1.2 2.2v.3h4v-.3c0-.9.5-1.7 1.2-2.2A5.5 5.5 0 0 0 12 3.5Z" /></symbol>
       <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5" /></symbol>
-      <symbol id="i-phone" viewBox="0 0 24 24"><rect x="7" y="3" width="10" height="18" rx="2" /><path d="M11 18h2" /></symbol>
       <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="10" rx="2" /><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5" /></symbol>
       <symbol id="i-server" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="7" rx="1.5" /><rect x="4" y="13" width="16" height="7" rx="1.5" /><path d="M8 7.5h.01M8 16.5h.01" /></symbol>
-      <symbol id="i-key" viewBox="0 0 24 24"><circle cx="8" cy="15" r="4" /><path d="m11 12 8-8M16 7l2 2M14 9l2 2" /></symbol>
+      <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4" /><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6l1.4 1.4M17 17l1.4 1.4M5.6 18.4 7 17M17 7l1.4-1.4" /></symbol>
+      <symbol id="i-moon" viewBox="0 0 24 24"><path d="M19 14.5A7.5 7.5 0 0 1 9.5 5a7.5 7.5 0 1 0 9.5 9.5Z" /></symbol>
+      <symbol id="i-auto" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8" /><path d="M12 4a8 8 0 0 1 0 16Z" fill="currentColor" /></symbol>
     </svg>
 
     <header class="site-header">
@@ -53,10 +62,14 @@
         <nav class="site-nav" aria-label="Seitennavigation">
           <a href="#funktionen">Funktionen</a>
           <a href="#rollen">Rollen</a>
-          <a href="#handy">Am Handy</a>
+          <a href="#vereine">Für jeden Verein</a>
           <a href="#sicherheit">Sicherheit</a>
           <a href="#demo">Demo</a>
         </nav>
+        <button class="theme-toggle" type="button" id="theme-toggle" title="Farbschema wechseln">
+          <svg class="icon" aria-hidden="true"><use href="#i-auto" /></svg>
+          <span>Automatisch</span>
+        </button>
         <a class="button button-primary" href="#kontakt">Kontakt</a>
       </div>
     </header>
@@ -65,13 +78,13 @@
       <div class="hero" id="top">
         <div class="wrap">
           <div>
-            <span class="eyebrow">Die App für euren Verein</span>
+            <span class="eyebrow">Für Feuerwehr, Chor, Theater, Sport und Musik</span>
             <h1>Dein Verein <span>an einem Ort.</span></h1>
             <p class="lead">
-              Noten und Setlists, Termine mit Zu- und Absagen, Mitglieder,
-              Inventar und Vereinsfinanzen – übersichtlich in einer App, am
-              Computer genauso wie am Handy. Jede Person sieht genau das, was
-              ihre Aufgabe im Verein braucht.
+              Termine mit Zu- und Absagen, Mitglieder, Inventar und
+              Vereinsfinanzen – übersichtlich in einer App, am Computer
+              genauso wie am Handy. Jede Person sieht genau das, was ihre
+              Aufgabe im Verein braucht.
             </p>
             <div class="actions">
               <a class="button button-primary" href="#demo">Demo ansehen</a>
@@ -96,18 +109,17 @@
               <div class="mock-side">
                 <span class="brand"><span class="mark">V</span>myVerein</span>
                 <div class="on"><svg class="icon"><use href="#i-home" /></svg>Startseite</div>
-                <div><svg class="icon"><use href="#i-music" /></svg>Noten</div>
-                <div><svg class="icon"><use href="#i-list" /></svg>Setlists</div>
                 <div><svg class="icon"><use href="#i-calendar" /></svg>Kalender</div>
                 <div><svg class="icon"><use href="#i-user" /></svg>Mitglieder</div>
                 <div><svg class="icon"><use href="#i-box" /></svg>Inventar</div>
                 <div><svg class="icon"><use href="#i-wallet" /></svg>Finanzen</div>
+                <div><svg class="icon"><use href="#i-shield" /></svg>Verwaltung</div>
               </div>
               <div class="mock-main">
                 <h3>Willkommen, Maria</h3>
                 <div class="mock-tiles">
-                  <div><svg class="icon"><use href="#i-music" /></svg>Noten</div>
                   <div><svg class="icon"><use href="#i-calendar" /></svg>Kalender</div>
+                  <div><svg class="icon"><use href="#i-user" /></svg>Mitglieder</div>
                   <div><svg class="icon"><use href="#i-wallet" /></svg>Finanzen</div>
                 </div>
                 <div class="mock-card">
@@ -126,8 +138,8 @@
                   <div class="mock-event">
                     <span class="mock-date"><small>Fr</small>21</span>
                     <div>
-                      <b>Gesamtprobe</b>
-                      <p>19:30 · Probelokal</p>
+                      <b>Monatsversammlung</b>
+                      <p>19:30 · Vereinsheim</p>
                     </div>
                     <span class="mock-answer"><span class="yes">Zugesagt</span><span>Absagen</span></span>
                   </div>
@@ -150,20 +162,9 @@
           </div>
           <div class="features">
             <article class="feature">
-              <span class="feature-icon"><svg class="icon"><use href="#i-music" /></svg></span>
-              <h3>Noten &amp; Setlists</h3>
-              <p>Das digitale Notenarchiv – jede Stimme in Sekunden gefunden.</p>
-              <ul class="checks">
-                <li><svg class="icon"><use href="#i-check" /></svg>Suche nach Stück, Instrument und Tags; „Meine Instrumente“ zeigt nur deine Stimmen</li>
-                <li><svg class="icon"><use href="#i-check" /></svg>Ganze Ordner auf einmal importieren – Stück und Instrument werden aus dem Dateinamen erkannt</li>
-                <li><svg class="icon"><use href="#i-check" /></svg>Auswahl gesammelt drucken oder einzelne Stimmen an Noten-Apps wie Piascore teilen</li>
-                <li><svg class="icon"><use href="#i-check" /></svg>Setlists für Probe und Konzert, direkt mit den passenden Stimmen</li>
-              </ul>
-            </article>
-            <article class="feature">
               <span class="feature-icon"><svg class="icon"><use href="#i-calendar" /></svg></span>
               <h3>Kalender</h3>
-              <p>Alle Termine, Veranstaltungen und Geburtstage im Blick.</p>
+              <p>Übungen, Proben, Sitzungen, Feste und Geburtstage im Blick.</p>
               <ul class="checks">
                 <li><svg class="icon"><use href="#i-check" /></svg>Monats- und Listenansicht mit allen Details zum Termin</li>
                 <li><svg class="icon"><use href="#i-check" /></svg>Zu- und Absagen – der Vorstand sieht, wer kommt</li>
@@ -176,7 +177,7 @@
               <h3>Mitglieder</h3>
               <p>Die Mitgliederkartei, sauber gepflegt und geschützt.</p>
               <ul class="checks">
-                <li><svg class="icon"><use href="#i-check" /></svg>Status, Instrument, Register, Ein- und Austritt, Funktionen im Verein</li>
+                <li><svg class="icon"><use href="#i-check" /></svg>Status, Ein- und Austritt, Funktionen im Verein, Gruppen</li>
                 <li><svg class="icon"><use href="#i-check" /></svg>Kontaktdaten und Geburtsdatum nur für Berechtigte</li>
                 <li><svg class="icon"><use href="#i-check" /></svg>Geburtstage erscheinen automatisch im Kalender</li>
                 <li><svg class="icon"><use href="#i-check" /></svg>Mitglieder mit ihrem App-Konto verknüpfen</li>
@@ -185,10 +186,10 @@
             <article class="feature">
               <span class="feature-icon"><svg class="icon"><use href="#i-box" /></svg></span>
               <h3>Inventar</h3>
-              <p>Wer hat welches Instrument, welche Tracht, welchen Schlüssel?</p>
+              <p>Wer hat welche Ausrüstung, welche Uniform, welchen Schlüssel?</p>
               <ul class="checks">
-                <li><svg class="icon"><use href="#i-check" /></svg>Instrumente mit Zustand, Ausleihe und Rückgabe</li>
-                <li><svg class="icon"><use href="#i-check" /></svg>Vereinskleidung nach Größen und Beständen</li>
+                <li><svg class="icon"><use href="#i-check" /></svg>Ausrüstung und Geräte mit Zustand, Ausleihe und Rückgabe</li>
+                <li><svg class="icon"><use href="#i-check" /></svg>Uniformen, Trachten und Vereinskleidung nach Größen</li>
                 <li><svg class="icon"><use href="#i-check" /></svg>Schlüsselkopien inklusive „Verloren“ und „Wiedergefunden“</li>
                 <li><svg class="icon"><use href="#i-check" /></svg>Mitglieder sehen ihre Leihgaben im eigenen Profil</li>
               </ul>
@@ -215,6 +216,17 @@
                 <li><svg class="icon"><use href="#i-check" /></svg>Nicht benötigte Bereiche einfach ausblenden</li>
               </ul>
             </article>
+            <article class="feature">
+              <span class="feature-icon"><svg class="icon"><use href="#i-music" /></svg></span>
+              <h3>Noten &amp; Setlists <small class="optional">optional</small></h3>
+              <p>Für Musikvereine, Chöre und Bands: das digitale Notenarchiv.</p>
+              <ul class="checks">
+                <li><svg class="icon"><use href="#i-check" /></svg>Suche nach Stück, Instrument und Tags</li>
+                <li><svg class="icon"><use href="#i-check" /></svg>Ganze Ordner auf einmal importieren</li>
+                <li><svg class="icon"><use href="#i-check" /></svg>Gesammelt drucken oder an Noten-Apps teilen</li>
+                <li><svg class="icon"><use href="#i-check" /></svg>Setlists für Probe und Auftritt</li>
+              </ul>
+            </article>
           </div>
         </div>
       </section>
@@ -225,15 +237,15 @@
             <span class="eyebrow">Rollen</span>
             <h2 id="rollen-title">Jede Aufgabe, ihre eigene Ansicht</h2>
             <p>
-              Die Kassierin sieht die Finanzen, der Notenarchivar die Noten,
-              Mitglieder ihre Termine und Stimmen. Berechtigungen werden bei
-              jedem Zugriff am Server geprüft – nicht nur in der Navigation.
+              Die Kassierin sieht die Finanzen, der Zeugwart das Inventar,
+              Mitglieder ihre Termine. Berechtigungen werden bei jedem Zugriff
+              am Server geprüft – nicht nur in der Navigation.
             </p>
           </div>
           <div class="roles">
             <div class="role">
               <span class="feature-icon"><svg class="icon"><use href="#i-shield" /></svg></span>
-              <div><h3>Admin</h3><p>Verwaltet Zugänge, Rollen, App-Logo und Bereiche – und darf alles.</p></div>
+              <div><h3>Admin</h3><p>Verwaltet Zugänge, Rollen, Logo und Bereiche – und darf alles.</p></div>
             </div>
             <div class="role">
               <span class="feature-icon"><svg class="icon"><use href="#i-calendar" /></svg></span>
@@ -245,30 +257,61 @@
             </div>
             <div class="role">
               <span class="feature-icon"><svg class="icon"><use href="#i-user" /></svg></span>
-              <div><h3>Mitglied</h3><p>Noten, Setlists und Kalender – mit Zu- und Absagen.</p></div>
-            </div>
-            <div class="role">
-              <span class="feature-icon"><svg class="icon"><use href="#i-music" /></svg></span>
-              <div><h3>Notenarchivar</h3><p>Pflegt Noten und Stimmen und stellt Setlists zusammen.</p></div>
+              <div><h3>Mitglied</h3><p>Kalender mit Zu- und Absagen, eigene Leihgaben im Profil.</p></div>
             </div>
             <div class="role">
               <span class="feature-icon"><svg class="icon"><use href="#i-box" /></svg></span>
-              <div><h3>Instrumentenwart</h3><p>Verwaltet Vereinsinstrumente, Zubehör und Ausleihen.</p></div>
+              <div><h3>Inventar- und Kleidungswart</h3><p>Verwalten Ausrüstung, Uniformen und Ausgaben an Mitglieder.</p></div>
             </div>
             <div class="role">
-              <span class="feature-icon"><svg class="icon"><use href="#i-shirt" /></svg></span>
-              <div><h3>Kleidungswart</h3><p>Führt Tracht und Vereinskleidung nach Größen und Ausgaben.</p></div>
+              <span class="feature-icon"><svg class="icon"><use href="#i-lock" /></svg></span>
+              <div><h3>Nur lesen</h3><p>Sieht alles, ändert nichts – etwa für die Rechnungsprüfung.</p></div>
             </div>
           </div>
           <p class="note">
-            Rollen lassen sich kombinieren – der Kapellmeister kann zugleich
-            Mitglied und Notenarchivar sein. Neue Konten haben keinen Zugriff,
-            bis die Administration sie freigibt.
+            Rollen lassen sich kombinieren – wer Kassier und Mitglied ist,
+            bekommt beides. Neue Konten haben keinen Zugriff, bis die
+            Administration sie freigibt. Für Musikvereine gibt es zusätzlich
+            die Rolle Notenarchivar.
           </p>
         </div>
       </section>
 
-      <section id="handy" aria-labelledby="handy-title">
+      <section id="vereine" aria-labelledby="vereine-title">
+        <div class="wrap split">
+          <div>
+            <div class="section-head">
+              <span class="eyebrow">Für jeden Verein</span>
+              <h2 id="vereine-title">Kein Verein ist wie der andere</h2>
+              <p>
+                Feuerwehr, Chor, Theatergruppe, Sportverein oder Musikkapelle:
+                Die Administration schaltet genau die Bereiche ein, die euer
+                Verein braucht. Ausgeblendete Daten bleiben erhalten und sind
+                beim Wiedereinschalten sofort wieder da.
+              </p>
+            </div>
+            <ul class="clubs" aria-label="Beispiele für Vereine">
+              <li>Freiwillige Feuerwehr</li>
+              <li>Chor &amp; Gesangsverein</li>
+              <li>Theatergruppe</li>
+              <li>Sportverein</li>
+              <li>Musikkapelle</li>
+              <li>Trachten- &amp; Brauchtumsverein</li>
+              <li>Kulturverein</li>
+              <li>Jugendgruppe</li>
+            </ul>
+          </div>
+          <div class="toggles" role="img" aria-label="Illustration der Bereichsschalter: Kalender, Mitglieder, Inventar und Finanzen eingeschaltet, Noten ausgeschaltet">
+            <div class="toggle" aria-hidden="true"><span>Kalender<small>Termine, Geburtstage, Export</small></span><span class="switch"></span></div>
+            <div class="toggle" aria-hidden="true"><span>Mitglieder<small>Kartei und Funktionen</small></span><span class="switch"></span></div>
+            <div class="toggle" aria-hidden="true"><span>Inventar &amp; Kleidung<small>Ausrüstung, Uniformen, Schlüssel</small></span><span class="switch"></span></div>
+            <div class="toggle" aria-hidden="true"><span>Finanzen<small>Konten, Belege, Berichte</small></span><span class="switch"></span></div>
+            <div class="toggle" aria-hidden="true"><span>Noten &amp; Setlists<small>Für Musikvereine und Chöre</small></span><span class="switch off"></span></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section-soft" id="handy" aria-labelledby="handy-title">
         <div class="wrap split">
           <div>
             <div class="section-head">
@@ -286,8 +329,8 @@
                 <div><b>Erinnerung am Vorabend</b><span>Mitteilung um 18 Uhr vor jedem Termin – bei kurzfristigen Terminen sofort.</span></div>
               </li>
               <li>
-                <span class="feature-icon"><svg class="icon"><use href="#i-share" /></svg></span>
-                <div><b>Noten direkt in die Noten-App</b><span>Stimmen mit sinnvollem Dateinamen an Piascore und Co. weitergeben.</span></div>
+                <span class="feature-icon"><svg class="icon"><use href="#i-user" /></svg></span>
+                <div><b>Mit einem Tipp zu- oder absagen</b><span>Direkt in der Terminliste – der Vorstand sieht sofort, wer dabei ist.</span></div>
               </li>
               <li>
                 <span class="feature-icon"><svg class="icon"><use href="#i-bulb" /></svg></span>
@@ -302,14 +345,14 @@
                 <span class="mark">V</span>
                 <div>
                   <b>myVerein <small>jetzt</small></b>
-                  Morgen: Gesamtprobe<br />19:30 · Probelokal
+                  Morgen: Monatsversammlung<br />19:30 · Vereinsheim
                 </div>
               </div>
               <div class="push">
                 <span class="mark">V</span>
                 <div>
                   <b>myVerein <small>gestern</small></b>
-                  Morgen: Frühschoppen<br />ganztägig · Festzelt
+                  Morgen: Sommerfest<br />ganztägig · Festwiese
                 </div>
               </div>
             </div>
@@ -317,14 +360,14 @@
         </div>
       </section>
 
-      <section class="section-soft" id="sicherheit" aria-labelledby="sicherheit-title">
+      <section id="sicherheit" aria-labelledby="sicherheit-title">
         <div class="wrap">
           <div class="section-head">
             <span class="eyebrow">Sicherheit</span>
             <h2 id="sicherheit-title">Vereinsdaten gehören dem Verein</h2>
             <p>
-              Mitgliederdaten, Belege und Noten sind sensibel. myVerein ist
-              von Grund auf so gebaut, dass sie privat bleiben.
+              Mitgliederdaten, Belege und Dokumente sind sensibel. myVerein
+              ist von Grund auf so gebaut, dass sie privat bleiben.
             </p>
           </div>
           <div class="trust">
@@ -336,7 +379,7 @@
             <div>
               <svg class="icon"><use href="#i-lock" /></svg>
               <h3>Private Dateien</h3>
-              <p>Noten und Belege sind nie öffentlich verlinkt – nur angemeldete Berechtigte können sie öffnen.</p>
+              <p>Belege und Dokumente sind nie öffentlich verlinkt – nur angemeldete Berechtigte können sie öffnen.</p>
             </div>
             <div>
               <svg class="icon"><use href="#i-shield" /></svg>
@@ -352,37 +395,17 @@
         </div>
       </section>
 
-      <section aria-labelledby="bereiche-title">
-        <div class="wrap split">
-          <div class="section-head">
-            <span class="eyebrow">Nur was ihr braucht</span>
-            <h2 id="bereiche-title">Für Musikkapellen gemacht – für jeden Verein passend</h2>
-            <p>
-              Kein Notenarchiv? Keine Tracht? Die Administration blendet
-              Bereiche mit einem Schalter aus. Die Daten bleiben erhalten und
-              sind beim Wiedereinschalten sofort wieder da.
-            </p>
-          </div>
-          <div class="toggles" role="img" aria-label="Illustration der Bereichsschalter: Noten, Kalender, Mitglieder und Finanzen eingeschaltet, Kleidung ausgeschaltet">
-            <div class="toggle" aria-hidden="true"><span>Noten &amp; Setlists<small>Bibliothek, Import, Setlists</small></span><span class="switch"></span></div>
-            <div class="toggle" aria-hidden="true"><span>Kalender<small>Termine, Geburtstage, Export</small></span><span class="switch"></span></div>
-            <div class="toggle" aria-hidden="true"><span>Mitglieder<small>Kartei und Funktionen</small></span><span class="switch"></span></div>
-            <div class="toggle" aria-hidden="true"><span>Kleidung<small>Vereinskleidung und Ausgaben</small></span><span class="switch off"></span></div>
-            <div class="toggle" aria-hidden="true"><span>Finanzen<small>Konten, Belege, Berichte</small></span><span class="switch"></span></div>
-          </div>
-        </div>
-      </section>
-
       <section class="section-soft" id="demo" aria-labelledby="demo-title">
         <div class="wrap split">
           <div class="section-head">
             <span class="eyebrow">Demo</span>
             <h2 id="demo-title">Selbst ausprobieren</h2>
             <p>
-              In der Demo ist ein erfundener Musikverein mit Noten, Terminen,
-              Mitgliedern, Inventar und Finanzen angelegt. Der Demo-Zugang
-              sieht alles wie die Administration, kann aber nichts ändern –
-              so bleibt die Demo für alle gleich.
+              In der Demo ist ein erfundener Beispielverein mit Terminen,
+              Mitgliedern, Inventar und Finanzen angelegt – dort eine
+              Musikkapelle, deshalb ist auch das Notenarchiv eingeschaltet.
+              Der Demo-Zugang sieht alles wie die Administration, kann aber
+              nichts ändern. So bleibt die Demo für alle gleich.
             </p>
             <div class="actions">
               <a class="button button-primary" href="https://demo.my-verein.at/">Demo öffnen</a>
@@ -404,7 +427,7 @@
                 <dd><code>Notenpult-Polka-42</code></dd>
               </div>
             </dl>
-            <p>Nur-Lesen-Zugang: Alle Bereiche ansehen, nichts verändern. Die Daten sind frei erfunden.</p>
+            <p>Nur-Lesen-Zugang: alle Bereiche ansehen, nichts verändern. Die Daten sind frei erfunden.</p>
           </div>
         </div>
       </section>
@@ -446,5 +469,42 @@
         </section>
       </div>
     </footer>
+
+    <script>
+      // Automatisch → Hell → Dunkel; "Automatisch" follows the system setting.
+      (function () {
+        var button = document.getElementById('theme-toggle');
+        var root = document.documentElement;
+        var modes = [
+          { id: 'auto', label: 'Automatisch', icon: '#i-auto' },
+          { id: 'light', label: 'Hell', icon: '#i-sun' },
+          { id: 'dark', label: 'Dunkel', icon: '#i-moon' },
+        ];
+        function current() {
+          var theme = root.dataset.theme;
+          return theme === 'light' || theme === 'dark' ? theme : 'auto';
+        }
+        function render() {
+          var mode = modes.filter(function (item) {
+            return item.id === current();
+          })[0];
+          button.querySelector('span').textContent = mode.label;
+          button.querySelector('use').setAttribute('href', mode.icon);
+          button.setAttribute('aria-label', 'Farbschema: ' + mode.label + ' – wechseln');
+        }
+        button.addEventListener('click', function () {
+          var index = modes.map(function (item) { return item.id; }).indexOf(current());
+          var next = modes[(index + 1) % modes.length].id;
+          if (next === 'auto') delete root.dataset.theme;
+          else root.dataset.theme = next;
+          try {
+            if (next === 'auto') localStorage.removeItem('theme');
+            else localStorage.setItem('theme', next);
+          } catch (error) {}
+          render();
+        });
+        render();
+      })();
+    </script>
   </body>
 </html>

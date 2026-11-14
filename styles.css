@@ -36,6 +36,25 @@
   }
 }
 
+/* A manual choice overrides the system setting. */
+:root[data-theme='dark'] {
+    color-scheme: dark;
+    --ink: #e6edf3;
+    --muted: #9198a1;
+    --paper: #0d1117;
+    --soft: #151b23;
+    --softer: #11161d;
+    --line: #2f3742;
+    --accent: #4493f8;
+    --accent-soft: #10243e;
+    --green: #238636;
+    --green-hover: #2ea043;
+    --green-soft: #12261e;
+    --warm: #f0883e;
+    --warm-soft: #2b1a0e;
+    --shadow: 0 1px 2px rgb(0 0 0 / 30%), 0 12px 32px rgb(0 0 0 / 45%);
+}
+
 * {
   box-sizing: border-box;
 }
@@ -160,6 +179,30 @@ p {
 .site-nav a:hover {
   color: var(--ink);
   text-decoration: none;
+}
+
+/* Theme switch: Automatisch, Hell, Dunkel */
+.theme-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 38px;
+  padding: 6px 12px;
+  border-radius: 8px;
+  border: 1px solid var(--line);
+  background: var(--paper);
+  color: var(--muted);
+  font: inherit;
+  font-size: 14px;
+  cursor: pointer;
+}
+.theme-toggle:hover {
+  color: var(--ink);
+  border-color: var(--muted);
+}
+.theme-toggle .icon {
+  width: 18px;
+  height: 18px;
 }
 
 /* Buttons */
@@ -541,6 +584,37 @@ section {
   color: var(--green);
 }
 
+.optional {
+  display: inline-block;
+  vertical-align: middle;
+  margin-left: 6px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0;
+}
+
+/* Club types */
+.clubs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 24px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.clubs li {
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-size: 14px;
+  font-weight: 600;
+}
+
 /* Roles */
 .roles {
   display: grid;
@@ -880,8 +954,15 @@ section {
   .site-nav {
     display: none;
   }
-  .site-header .button {
+  .theme-toggle {
     margin-left: auto;
+  }
+  .theme-toggle span {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
   }
   .hero {
     padding: 44px 0 56px;
