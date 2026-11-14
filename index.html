@@ -1,0 +1,413 @@
+<!doctype html>
+<html lang="de-AT">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>myVerein – Dein Verein an einem Ort</title>
+    <meta
+      name="description"
+      content="myVerein ist die Vereins-App für Noten, Setlists, Termine, Mitglieder, Inventar und Finanzen – mit Rollen für Vorstand, Kassier, Notenarchiv und Mitglieder."
+    />
+    <meta property="og:title" content="myVerein – Dein Verein an einem Ort" />
+    <meta
+      property="og:description"
+      content="Noten, Termine, Mitglieder, Inventar und Finanzen in einer App – am Computer und am Handy."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://www.my-verein.at/" />
+    <meta name="theme-color" content="#1f2328" />
+    <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+    <link rel="canonical" href="https://www.my-verein.at/" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <a class="skip" href="#main">Zum Inhalt springen</a>
+
+    <!-- Icons from the myVerein app (same outline set). -->
+    <svg width="0" height="0" style="position: absolute" aria-hidden="true">
+      <symbol id="i-home" viewBox="0 0 24 24"><path d="M4 10.5 12 4l8 6.5" /><path d="M6 9v10h12V9" /><path d="M10 19v-5h4v5" /></symbol>
+      <symbol id="i-music" viewBox="0 0 24 24"><path d="M9 17V6l10-2v11" /><circle cx="6.5" cy="17" r="2.5" /><circle cx="16.5" cy="15" r="2.5" /></symbol>
+      <symbol id="i-list" viewBox="0 0 24 24"><path d="M9 6h11M9 12h11M9 18h11" /><path d="M4.5 6h.01M4.5 12h.01M4.5 18h.01" /></symbol>
+      <symbol id="i-box" viewBox="0 0 24 24"><path d="M4 8 12 4l8 4v8l-8 4-8-4Z" /><path d="M4 8l8 4 8-4M12 12v8" /></symbol>
+      <symbol id="i-shirt" viewBox="0 0 24 24"><path d="M9 4 4 7l2 4 2-1v10h8V10l2 1 2-4-5-3c-.5 1.5-1.5 2.5-3 2.5S9.5 5.5 9 4Z" /></symbol>
+      <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.5" /><path d="M5 20c.8-3.5 3.6-5.5 7-5.5s6.2 2 7 5.5" /></symbol>
+      <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3 5 6v5c0 4.5 3 8 7 10 4-2 7-5.5 7-10V6Z" /><path d="m9 12 2 2 4-4" /></symbol>
+      <symbol id="i-wallet" viewBox="0 0 24 24"><path d="M4 7.5A2.5 2.5 0 0 1 6.5 5H18v3" /><rect x="4" y="8" width="16" height="11" rx="2" /><path d="M16 13.5h.01" /></symbol>
+      <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="2" /><path d="M4 10h16M9 3v4M15 3v4" /></symbol>
+      <symbol id="i-share" viewBox="0 0 24 24"><path d="M12 15V4M8 7.5 12 4l4 3.5" /><path d="M8 11H6.5A1.5 1.5 0 0 0 5 12.5v6A1.5 1.5 0 0 0 6.5 20h11a1.5 1.5 0 0 0 1.5-1.5v-6a1.5 1.5 0 0 0-1.5-1.5H16" /></symbol>
+      <symbol id="i-printer" viewBox="0 0 24 24"><path d="M7 9V4h10v5" /><rect x="4" y="9" width="16" height="7" rx="1.5" /><path d="M7 14h10v6H7Z" /></symbol>
+      <symbol id="i-receipt" viewBox="0 0 24 24"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2Z" /><path d="M9 7h6M9 11h6M9 15h3" /></symbol>
+      <symbol id="i-bulb" viewBox="0 0 24 24"><path d="M9.5 17.5h5M10.5 20.5h3" /><path d="M12 3.5a5.5 5.5 0 0 0-3.2 10c.7.5 1.2 1.3 1.2 2.2v.3h4v-.3c0-.9.5-1.7 1.2-2.2A5.5 5.5 0 0 0 12 3.5Z" /></symbol>
+      <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5" /></symbol>
+      <symbol id="i-phone" viewBox="0 0 24 24"><rect x="7" y="3" width="10" height="18" rx="2" /><path d="M11 18h2" /></symbol>
+      <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="10" rx="2" /><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5" /></symbol>
+      <symbol id="i-server" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="7" rx="1.5" /><rect x="4" y="13" width="16" height="7" rx="1.5" /><path d="M8 7.5h.01M8 16.5h.01" /></symbol>
+      <symbol id="i-key" viewBox="0 0 24 24"><circle cx="8" cy="15" r="4" /><path d="m11 12 8-8M16 7l2 2M14 9l2 2" /></symbol>
+    </svg>
+
+    <header class="site-header">
+      <div class="wrap">
+        <a class="brand" href="#top" aria-label="myVerein – zum Seitenanfang">
+          <span class="mark" aria-hidden="true">V</span>myVerein
+        </a>
+        <nav class="site-nav" aria-label="Seitennavigation">
+          <a href="#funktionen">Funktionen</a>
+          <a href="#rollen">Rollen</a>
+          <a href="#handy">Am Handy</a>
+          <a href="#sicherheit">Sicherheit</a>
+        </nav>
+        <a class="button button-primary" href="#kontakt">Kontakt</a>
+      </div>
+    </header>
+
+    <main id="main">
+      <div class="hero" id="top">
+        <div class="wrap">
+          <div>
+            <span class="eyebrow">Die App für euren Verein</span>
+            <h1>Dein Verein <span>an einem Ort.</span></h1>
+            <p class="lead">
+              Noten und Setlists, Termine mit Zu- und Absagen, Mitglieder,
+              Inventar und Vereinsfinanzen – übersichtlich in einer App, am
+              Computer genauso wie am Handy. Jede Person sieht genau das, was
+              ihre Aufgabe im Verein braucht.
+            </p>
+            <div class="actions">
+              <a class="button button-primary" href="#kontakt">Kontakt aufnehmen</a>
+              <a class="button button-secondary" href="#funktionen">Funktionen ansehen</a>
+            </div>
+            <ul class="facts">
+              <li><svg class="icon"><use href="#i-check" /></svg>Eigene Instanz je Verein</li>
+              <li><svg class="icon"><use href="#i-check" /></svg>Als App am Handy</li>
+              <li><svg class="icon"><use href="#i-check" /></svg>Auf Deutsch</li>
+            </ul>
+          </div>
+
+          <div
+            class="mock"
+            role="img"
+            aria-label="Illustration der myVerein-Startseite mit Navigation, Schnellzugriff, einem Tipp und dem nächsten Termin"
+          >
+            <div class="mock-bar" aria-hidden="true">
+              <i></i><i></i><i></i><span>euer-verein.my-verein.at</span>
+            </div>
+            <div class="mock-body" aria-hidden="true">
+              <div class="mock-side">
+                <span class="brand"><span class="mark">V</span>myVerein</span>
+                <div class="on"><svg class="icon"><use href="#i-home" /></svg>Startseite</div>
+                <div><svg class="icon"><use href="#i-music" /></svg>Noten</div>
+                <div><svg class="icon"><use href="#i-list" /></svg>Setlists</div>
+                <div><svg class="icon"><use href="#i-calendar" /></svg>Kalender</div>
+                <div><svg class="icon"><use href="#i-user" /></svg>Mitglieder</div>
+                <div><svg class="icon"><use href="#i-box" /></svg>Inventar</div>
+                <div><svg class="icon"><use href="#i-wallet" /></svg>Finanzen</div>
+              </div>
+              <div class="mock-main">
+                <h3>Willkommen, Maria</h3>
+                <div class="mock-tiles">
+                  <div><svg class="icon"><use href="#i-music" /></svg>Noten</div>
+                  <div><svg class="icon"><use href="#i-calendar" /></svg>Kalender</div>
+                  <div><svg class="icon"><use href="#i-wallet" /></svg>Finanzen</div>
+                </div>
+                <div class="mock-card">
+                  <header>
+                    <span><svg class="icon"><use href="#i-bulb" /></svg>Wusstest du schon?</span>
+                    <small>3 ungelesene Tipps</small>
+                  </header>
+                  <div>
+                    <b>Kontoauszug statt Abtippen</b>
+                    <p>Lies den CSV-Export deiner Bank ein – bereits importierte Umsätze erkennt die App von selbst.</p>
+                    <span class="mock-pill">Als gelesen markieren</span>
+                  </div>
+                </div>
+                <div class="mock-card">
+                  <header><span><svg class="icon"><use href="#i-calendar" /></svg>Nächster Termin</span></header>
+                  <div class="mock-event">
+                    <span class="mock-date"><small>Fr</small>21</span>
+                    <div>
+                      <b>Gesamtprobe</b>
+                      <p>19:30 · Probelokal</p>
+                    </div>
+                    <span class="mock-answer"><span class="yes">Zugesagt</span><span>Absagen</span></span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <section id="funktionen" aria-labelledby="funktionen-title">
+        <div class="wrap">
+          <div class="section-head">
+            <span class="eyebrow">Funktionen</span>
+            <h2 id="funktionen-title">Alles, was im Vereinsalltag anfällt</h2>
+            <p>
+              Statt Tabellen, Ordnern und Gruppenchats: ein gemeinsamer Ort,
+              an dem Informationen aktuell bleiben und jeder sie findet.
+            </p>
+          </div>
+          <div class="features">
+            <article class="feature">
+              <span class="feature-icon"><svg class="icon"><use href="#i-music" /></svg></span>
+              <h3>Noten &amp; Setlists</h3>
+              <p>Das digitale Notenarchiv – jede Stimme in Sekunden gefunden.</p>
+              <ul class="checks">
+                <li><svg class="icon"><use href="#i-check" /></svg>Suche nach Stück, Instrument und Tags; „Meine Instrumente“ zeigt nur deine Stimmen</li>
+                <li><svg class="icon"><use href="#i-check" /></svg>Ganze Ordner auf einmal importieren – Stück und Instrument werden aus dem Dateinamen erkannt</li>
+                <li><svg class="icon"><use href="#i-check" /></svg>Auswahl gesammelt drucken oder einzelne Stimmen an Noten-Apps wie Piascore teilen</li>
+                <li><svg class="icon"><use href="#i-check" /></svg>Setlists für Probe und Konzert, direkt mit den passenden Stimmen</li>
+              </ul>
+            </article>
+            <article class="feature">
+              <span class="feature-icon"><svg class="icon"><use href="#i-calendar" /></svg></span>
+              <h3>Kalender</h3>
+              <p>Alle Termine, Veranstaltungen und Geburtstage im Blick.</p>
+              <ul class="checks">
+                <li><svg class="icon"><use href="#i-check" /></svg>Monats- und Listenansicht mit allen Details zum Termin</li>
+                <li><svg class="icon"><use href="#i-check" /></svg>Zu- und Absagen – der Vorstand sieht, wer kommt</li>
+                <li><svg class="icon"><use href="#i-check" /></svg>Abo-Link für Google Kalender, Outlook und iPhone</li>
+                <li><svg class="icon"><use href="#i-check" /></svg>Erinnerung am Vorabend als Mitteilung aufs Handy</li>
+              </ul>
+            </article>
+            <article class="feature">
+              <span class="feature-icon"><svg class="icon"><use href="#i-user" /></svg></span>
+              <h3>Mitglieder</h3>
+              <p>Die Mitgliederkartei, sauber gepflegt und geschützt.</p>
+              <ul class="checks">
+                <li><svg class="icon"><use href="#i-check" /></svg>Status, Instrument, Register, Ein- und Austritt, Funktionen im Verein</li>
+                <li><svg class="icon"><use href="#i-check" /></svg>Kontaktdaten und Geburtsdatum nur für Berechtigte</li>
+                <li><svg class="icon"><use href="#i-check" /></svg>Geburtstage erscheinen automatisch im Kalender</li>
+                <li><svg class="icon"><use href="#i-check" /></svg>Mitglieder mit ihrem App-Konto verknüpfen</li>
+              </ul>
+            </article>
+            <article class="feature">
+              <span class="feature-icon"><svg class="icon"><use href="#i-box" /></svg></span>
+              <h3>Inventar</h3>
+              <p>Wer hat welches Instrument, welche Tracht, welchen Schlüssel?</p>
+              <ul class="checks">
+                <li><svg class="icon"><use href="#i-check" /></svg>Instrumente mit Zustand, Ausleihe und Rückgabe</li>
+                <li><svg class="icon"><use href="#i-check" /></svg>Vereinskleidung nach Größen und Beständen</li>
+                <li><svg class="icon"><use href="#i-check" /></svg>Schlüsselkopien inklusive „Verloren“ und „Wiedergefunden“</li>
+                <li><svg class="icon"><use href="#i-check" /></svg>Mitglieder sehen ihre Leihgaben im eigenen Profil</li>
+              </ul>
+            </article>
+            <article class="feature">
+              <span class="feature-icon"><svg class="icon"><use href="#i-wallet" /></svg></span>
+              <h3>Finanzen</h3>
+              <p>Kassabuch, Belege und Jahresbericht – nachvollziehbar und genau.</p>
+              <ul class="checks">
+                <li><svg class="icon"><use href="#i-check" /></svg>Kassen und Bankkonten mit aktuellem Stand</li>
+                <li><svg class="icon"><use href="#i-check" /></svg>Kontoauszug-Import (Raiffeisen meinELBA, Sparkasse/Erste George) ohne Doppelbuchungen</li>
+                <li><svg class="icon"><use href="#i-check" /></svg>Regeln vergeben Kategorien automatisch, Belege direkt an der Buchung</li>
+                <li><svg class="icon"><use href="#i-check" /></svg>Statistik, Veranstaltungsergebnis und Jahresbericht als PDF und CSV</li>
+              </ul>
+            </article>
+            <article class="feature">
+              <span class="feature-icon"><svg class="icon"><use href="#i-shield" /></svg></span>
+              <h3>Verwaltung</h3>
+              <p>Zugänge, Rollen und Aussehen der App in eurer Hand.</p>
+              <ul class="checks">
+                <li><svg class="icon"><use href="#i-check" /></svg>Selbstregistrierung mit Freigabe durch die Administration</li>
+                <li><svg class="icon"><use href="#i-check" /></svg>Anmeldung mit E-Mail und Passwort oder mit Google</li>
+                <li><svg class="icon"><use href="#i-check" /></svg>Euer Vereinslogo in der App und als App-Symbol</li>
+                <li><svg class="icon"><use href="#i-check" /></svg>Nicht benötigte Bereiche einfach ausblenden</li>
+              </ul>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section-soft" id="rollen" aria-labelledby="rollen-title">
+        <div class="wrap">
+          <div class="section-head">
+            <span class="eyebrow">Rollen</span>
+            <h2 id="rollen-title">Jede Aufgabe, ihre eigene Ansicht</h2>
+            <p>
+              Die Kassierin sieht die Finanzen, der Notenarchivar die Noten,
+              Mitglieder ihre Termine und Stimmen. Berechtigungen werden bei
+              jedem Zugriff am Server geprüft – nicht nur in der Navigation.
+            </p>
+          </div>
+          <div class="roles">
+            <div class="role">
+              <span class="feature-icon"><svg class="icon"><use href="#i-shield" /></svg></span>
+              <div><h3>Admin</h3><p>Verwaltet Zugänge, Rollen, App-Logo und Bereiche – und darf alles.</p></div>
+            </div>
+            <div class="role">
+              <span class="feature-icon"><svg class="icon"><use href="#i-calendar" /></svg></span>
+              <div><h3>Vorstand</h3><p>Behält den Überblick über alle Bereiche und plant die Termine.</p></div>
+            </div>
+            <div class="role">
+              <span class="feature-icon"><svg class="icon"><use href="#i-wallet" /></svg></span>
+              <div><h3>Finanz</h3><p>Konten, Buchungen, Belege, Regeln, Kontoauszug-Import und Berichte.</p></div>
+            </div>
+            <div class="role">
+              <span class="feature-icon"><svg class="icon"><use href="#i-user" /></svg></span>
+              <div><h3>Mitglied</h3><p>Noten, Setlists und Kalender – mit Zu- und Absagen.</p></div>
+            </div>
+            <div class="role">
+              <span class="feature-icon"><svg class="icon"><use href="#i-music" /></svg></span>
+              <div><h3>Notenarchivar</h3><p>Pflegt Noten und Stimmen und stellt Setlists zusammen.</p></div>
+            </div>
+            <div class="role">
+              <span class="feature-icon"><svg class="icon"><use href="#i-box" /></svg></span>
+              <div><h3>Instrumentenwart</h3><p>Verwaltet Vereinsinstrumente, Zubehör und Ausleihen.</p></div>
+            </div>
+            <div class="role">
+              <span class="feature-icon"><svg class="icon"><use href="#i-shirt" /></svg></span>
+              <div><h3>Kleidungswart</h3><p>Führt Tracht und Vereinskleidung nach Größen und Ausgaben.</p></div>
+            </div>
+          </div>
+          <p class="note">
+            Rollen lassen sich kombinieren – der Kapellmeister kann zugleich
+            Mitglied und Notenarchivar sein. Neue Konten haben keinen Zugriff,
+            bis die Administration sie freigibt.
+          </p>
+        </div>
+      </section>
+
+      <section id="handy" aria-labelledby="handy-title">
+        <div class="wrap split">
+          <div>
+            <div class="section-head">
+              <span class="eyebrow">Am Handy</span>
+              <h2 id="handy-title">Immer dabei – wie eine App</h2>
+              <p>
+                myVerein lässt sich auf iPhone und Android auf den
+                Home-Bildschirm legen und startet dann wie eine eigene App,
+                mit eurem Vereinslogo als Symbol.
+              </p>
+            </div>
+            <ul class="points">
+              <li>
+                <span class="feature-icon"><svg class="icon"><use href="#i-calendar" /></svg></span>
+                <div><b>Erinnerung am Vorabend</b><span>Mitteilung um 18 Uhr vor jedem Termin – bei kurzfristigen Terminen sofort.</span></div>
+              </li>
+              <li>
+                <span class="feature-icon"><svg class="icon"><use href="#i-share" /></svg></span>
+                <div><b>Noten direkt in die Noten-App</b><span>Stimmen mit sinnvollem Dateinamen an Piascore und Co. weitergeben.</span></div>
+              </li>
+              <li>
+                <span class="feature-icon"><svg class="icon"><use href="#i-bulb" /></svg></span>
+                <div><b>„Wusstest du schon?“</b><span>Kurze Tipps auf der Startseite erklären jeder Rolle ihre Funktionen – neue Features inklusive.</span></div>
+              </li>
+            </ul>
+          </div>
+          <div class="phone" role="img" aria-label="Illustration einer Terminerinnerung von myVerein auf einem Handy-Sperrbildschirm">
+            <div class="phone-screen" aria-hidden="true">
+              <div class="phone-time">18:00<small>Donnerstag, 20. November</small></div>
+              <div class="push">
+                <span class="mark">V</span>
+                <div>
+                  <b>myVerein <small>jetzt</small></b>
+                  Morgen: Gesamtprobe<br />19:30 · Probelokal
+                </div>
+              </div>
+              <div class="push">
+                <span class="mark">V</span>
+                <div>
+                  <b>myVerein <small>gestern</small></b>
+                  Morgen: Frühschoppen<br />ganztägig · Festzelt
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section-soft" id="sicherheit" aria-labelledby="sicherheit-title">
+        <div class="wrap">
+          <div class="section-head">
+            <span class="eyebrow">Sicherheit</span>
+            <h2 id="sicherheit-title">Vereinsdaten gehören dem Verein</h2>
+            <p>
+              Mitgliederdaten, Belege und Noten sind sensibel. myVerein ist
+              von Grund auf so gebaut, dass sie privat bleiben.
+            </p>
+          </div>
+          <div class="trust">
+            <div>
+              <svg class="icon"><use href="#i-server" /></svg>
+              <h3>Eigene Instanz</h3>
+              <p>Jeder Verein bekommt eine eigene Installation mit eigener Datenbank und eigener Adresse.</p>
+            </div>
+            <div>
+              <svg class="icon"><use href="#i-lock" /></svg>
+              <h3>Private Dateien</h3>
+              <p>Noten und Belege sind nie öffentlich verlinkt – nur angemeldete Berechtigte können sie öffnen.</p>
+            </div>
+            <div>
+              <svg class="icon"><use href="#i-shield" /></svg>
+              <h3>Geprüfte Uploads</h3>
+              <p>Jede hochgeladene Datei wird vor dem Speichern auf Viren und Gültigkeit geprüft.</p>
+            </div>
+            <div>
+              <svg class="icon"><use href="#i-receipt" /></svg>
+              <h3>Nachvollziehbar</h3>
+              <p>Wichtige Änderungen werden protokolliert; Buchungen werden storniert statt gelöscht.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section aria-labelledby="bereiche-title">
+        <div class="wrap split">
+          <div class="section-head">
+            <span class="eyebrow">Nur was ihr braucht</span>
+            <h2 id="bereiche-title">Für Musikkapellen gemacht – für jeden Verein passend</h2>
+            <p>
+              Kein Notenarchiv? Keine Tracht? Die Administration blendet
+              Bereiche mit einem Schalter aus. Die Daten bleiben erhalten und
+              sind beim Wiedereinschalten sofort wieder da.
+            </p>
+          </div>
+          <div class="toggles" role="img" aria-label="Illustration der Bereichsschalter: Noten, Kalender, Mitglieder und Finanzen eingeschaltet, Kleidung ausgeschaltet">
+            <div class="toggle" aria-hidden="true"><span>Noten &amp; Setlists<small>Bibliothek, Import, Setlists</small></span><span class="switch"></span></div>
+            <div class="toggle" aria-hidden="true"><span>Kalender<small>Termine, Geburtstage, Export</small></span><span class="switch"></span></div>
+            <div class="toggle" aria-hidden="true"><span>Mitglieder<small>Kartei und Funktionen</small></span><span class="switch"></span></div>
+            <div class="toggle" aria-hidden="true"><span>Kleidung<small>Vereinskleidung und Ausgaben</small></span><span class="switch off"></span></div>
+            <div class="toggle" aria-hidden="true"><span>Finanzen<small>Konten, Belege, Berichte</small></span><span class="switch"></span></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="cta" id="kontakt" aria-labelledby="kontakt-title">
+        <div class="wrap">
+          <div class="cta-box">
+            <h2 id="kontakt-title">myVerein für euren Verein?</h2>
+            <p>
+              Erzählt uns kurz von eurem Verein – wir zeigen euch myVerein und
+              richten eure eigene Instanz ein.
+            </p>
+            <a
+              class="button button-primary"
+              href="mailto:andreas@decrinis.com?subject=myVerein%20f%C3%BCr%20unseren%20Verein"
+              >Kontakt aufnehmen</a
+            >
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="wrap">
+        <div>
+          <a class="brand" href="#top"><span class="mark" aria-hidden="true">V</span>myVerein</a>
+          <p style="margin-top: 10px">Dein Verein an einem Ort.</p>
+        </div>
+        <section id="impressum" class="impressum" aria-labelledby="impressum-title">
+          <h2 id="impressum-title">Impressum</h2>
+          <p>Informationen gemäß § 5 ECG und Offenlegung gemäß § 25 MedienG</p>
+          <address>
+            Andreas de Crinis<br />
+            Hexenwaldweg 269<br />
+            8454 Arnfels, Österreich<br />
+            E-Mail: <a href="mailto:andreas@decrinis.com">andreas@decrinis.com</a>
+          </address>
+          <p>Zweck der Website (Blattlinie): Information über my&#8209;verein Vereinsmanagement.</p>
+        </section>
+      </div>
+    </footer>
+  </body>
+</html>
